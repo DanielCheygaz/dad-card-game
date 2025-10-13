@@ -1,7 +1,9 @@
 import { Server } from "socket.io";
 
 const io = new Server(3000, {
-	/* options */
+	cors: {
+		origin: "*",
+	},
 });
 
 io.on("connection", (socket) => {
