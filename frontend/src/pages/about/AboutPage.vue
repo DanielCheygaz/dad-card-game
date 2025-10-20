@@ -9,6 +9,12 @@
 			<p>
 				WebSocket Status: {{ socket.connected ? "Connected" : "Disconnected" }}
 			</p>
+			<p>Message
+				<input type="text" v-model="messageToSend">
+					<button @click="sendMessage">Send</button>
+				</input>
+			</p>
+			<p>Received: {{ receivedMessage }}</p>
 		</div>
 	</div>
 </template>
@@ -20,6 +26,8 @@ const socket = inject("socket");
 const hello = ref("Hello World");
 const counter = reactive({ value: 0 });
 const apiVersion = ref("");
+const messageToSend = ref("Hello From VueJS");
+const receivedMessage = ref("");
 
 hello.value = "DAD 2025/26";
 
@@ -30,6 +38,14 @@ const increment = () => {
 const decrement = () => {
 	counter.value--;
 };
+
+const sendMessage = () =>{
+	socket.emit("echo", messageToSend.value);
+}
+
+socket.on("echo", (msg)=>{
+	receivedMessage.value = msg;
+});
 
 onMounted(async () => {
 	const url = "http://127.0.0.1:8000/api/metadata";
