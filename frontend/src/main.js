@@ -4,9 +4,12 @@ import { io } from 'socket.io-client'
 
 //import App from './App.vue'
 import AboutPage from '@/pages/about/AboutPage.vue'
+
+import GameBoard from './components/game/GameBoard.vue'
 //import router from './router'
 
-const app = createApp(AboutPage)
+//const app = createApp(AboutPage)
+const app = createApp(GameBoard)
 
 const socket = io('http://localhost:3000')
 app.provide('socket', socket)
