@@ -17,6 +17,7 @@ return new class extends Migration
 
             // Player 1 - User who created the game
             // null -> guest user game
+
             $table->unsignedBigInteger('player1_id')->nullable();
             $table->foreign('player1_id')->references('id')->on('users');
 
@@ -39,6 +40,19 @@ return new class extends Migration
             // E - Ended - Game is over
             // I - Interrupted - Game is interrupted (not finished; no winner)
             $table->enum('status', ['PE', 'PL', 'E', 'I']);
+
+
+            // Moment when the game began (first click to discover the first tile)
+            $table->dateTime('began_at')->nullable();
+            // Moment when the game ended (last click that discovered the last tile)
+            $table->dateTime('ended_at')->nullable();
+            // Game total time (in seconds) = ended_at - began_at
+            $table->decimal('total_time', 8, 2)->default(0);
+
+            // Total number of moves by Player 1
+            $table->integer('player1_moves')->default(0);
+            // Total number of moves by Player 2
+            $table->integer('player2_moves')->default(0);
         });
     }
 
