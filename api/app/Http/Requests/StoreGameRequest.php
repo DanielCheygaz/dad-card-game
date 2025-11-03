@@ -28,6 +28,8 @@ class StoreGameRequest extends FormRequest
                 'integer',
                 'exists:users,id',
             ],
+            'player1_moves' => ['required','integer'],
+            'player2_moves' => ['nullable','required_if:type,M', 'integer'],
             'type' => ['required', Rule::in(['S', 'M'])],
             'status' => ['required', Rule::in(['PE', 'PL', 'E', 'I'])],
             'player2_id' => [
@@ -36,6 +38,9 @@ class StoreGameRequest extends FormRequest
                 'exists:users,id',
                 'different:player1_id',
             ],
+            'began_at' => ['required', 'date'],
+            'ended_at' => ['required', 'date', 'after:began_at'],
+            'total_time' => ['required', 'integer']
         ];
     }
 
@@ -56,6 +61,8 @@ class StoreGameRequest extends FormRequest
             'player2_id.required_if' => 'Player 2 is required for multiplayer games.',
             'player2_id.exists' => 'The selected player does not exist.',
             'player2_id.different' => 'Player 2 must be different from the creator.',
+            'began_at' => 'Start date required',
+            'ended_at' => 'End date required',
         ];
     }
 }

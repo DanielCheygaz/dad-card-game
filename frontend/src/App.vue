@@ -1,7 +1,8 @@
-<template>
+<script type="text/javascript" charset="UTF-8"></script><template>
+  <Toaster />
   <nav class="max-w-full p-5 flex flex-row justify-between align-middle">
     <div class="align-middle text-xl">
-      <RouterLink :to="{name: 'home'}"> 🧠 Memory Game </RouterLink>
+      <RouterLink to="/"> 🧠 Memory Game </RouterLink>
     </div>
     <NavigationMenu>
       <NavigationMenuList class="justify-around gap-20">
@@ -10,19 +11,22 @@
           <NavigationMenuContent>
             <li>
               <NavigationMenuLink as-child>
-                <RouterLink :to="{name: 'singleplayer'}">SinglePlayer Game</RouterLink>
-                <!-- TODO: Replace with router link to Single Player Game page -->
+                <RouterLink to="/games/singleplayer">SinglePlayer</RouterLink>
               </NavigationMenuLink>
-              <NavigationMenuLink>
-                 MultiPlayer Game
+              <NavigationMenuLink as-child>
+                <RouterLink to="/">MultiPlayer</RouterLink>
               </NavigationMenuLink>
             </li>
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
           <NavigationMenuLink>
-            <!-- TODO: Replace with router link to About page -->
-                <RouterLink :to="{name: 'about'}">About</RouterLink>
+            <RouterLink to="/about">About</RouterLink>
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <NavigationMenuLink>
+            <RouterLink to="/">Login</RouterLink>
           </NavigationMenuLink>
         </NavigationMenuItem>
       </NavigationMenuList>
@@ -30,7 +34,7 @@
   </nav>
   <div>
     <main>
-      <RouterView/>
+      <RouterView />
     </main>
   </div>
 </template>
@@ -44,6 +48,8 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu'
+import { Toaster } from '@/components/ui/sonner'
+import 'vue-sonner/style.css'
 import { RouterLink, RouterView } from 'vue-router';
 </script>
 
