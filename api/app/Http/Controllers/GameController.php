@@ -12,7 +12,7 @@ class GameController extends Controller
      */
     public function index()
     {
-        //
+        return Game::all();
     }
 
     /**
@@ -20,7 +20,8 @@ class GameController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $game = Game::create($request->validated());
+        return response()->json($game, 201);
     }
 
     /**
@@ -28,7 +29,7 @@ class GameController extends Controller
      */
     public function show(Game $game)
     {
-        //
+        return $game;
     }
 
     /**
@@ -44,6 +45,7 @@ class GameController extends Controller
      */
     public function destroy(Game $game)
     {
-        //
+        $game->update($request->validated());
+        return response()->json($game);
     }
 }
