@@ -30,7 +30,7 @@
   </nav>
   <div>
     <main>
-      <RouterView />
+      <RouterView/>
     </main>
   </div>
 </template>
