@@ -2,11 +2,11 @@ import { defineStore } from 'pinia'
 import { ref, computed, watch } from 'vue'
 import { useAPIStore } from '@/stores/api'
 import { toast } from 'vue-sonner'
-
+import { useAuthStore } from './auth'
 
 export const useGameStore = defineStore('game', () => {
-
   const apiStore = useAPIStore()
+  const authStore = useAuthStore()
 
   const difficulties = ref([
     { value: 'easy', label: 'Easy', description: '4x2 grid' },
@@ -99,6 +99,7 @@ export const useGameStore = defineStore('game', () => {
       began_at: beganAt.value,
       ended_at: endedAt.value,
       total_time: Math.ceil((endedAt.value - beganAt.value) / 1000),
+      player1_id: authStore.currentUser ? authStore.currentUser.id : undefined,
     }
 
     console.log(game)
@@ -110,7 +111,6 @@ export const useGameStore = defineStore('game', () => {
       },
       error: (data) => `[API] Error saving game - ${data?.response?.data?.message}`,
     })
-
   }
 
   watch(isGameComplete, (value) => {

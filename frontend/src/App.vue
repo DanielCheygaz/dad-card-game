@@ -1,8 +1,12 @@
-<script type="text/javascript" charset="UTF-8"></script><template>
+<script type="text/javascript" charset="UTF-8"></script>
+<template>
   <Toaster />
   <nav class="max-w-full p-5 flex flex-row justify-between align-middle">
     <div class="align-middle text-xl">
       <RouterLink to="/"> 🧠 Memory Game </RouterLink>
+      <span class="text-xs" v-if="authStore.currentUser"
+        >&nbsp;&nbsp;&nbsp; ({{ authStore.currentUser?.name }})
+      </span>
     </div>
     <NavigationMenu>
       <NavigationMenuList class="justify-around gap-20">
@@ -24,9 +28,14 @@
             <RouterLink to="/about">About</RouterLink>
           </NavigationMenuLink>
         </NavigationMenuItem>
-        <NavigationMenuItem>
+        <NavigationMenuItem v-if="!authStore.isLoggedIn">
           <NavigationMenuLink>
-            <RouterLink to="/">Login</RouterLink>
+            <RouterLink to="/login">Login</RouterLink>
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+        <NavigationMenuItem v-else>
+          <NavigationMenuLink>
+            <a @click.prevent="logout">Logout</a>
           </NavigationMenuLink>
         </NavigationMenuItem>
       </NavigationMenuList>
@@ -50,7 +59,21 @@ import {
 } from '@/components/ui/navigation-menu'
 import { Toaster } from '@/components/ui/sonner'
 import 'vue-sonner/style.css'
-import { RouterLink, RouterView } from 'vue-router';
+import { RouterLink, RouterView } from 'vue-router'
+import { useAuthStore } from './stores/auth'
+import { toast } from 'vue-sonner'
+
+const authStore = useAuthStore()
+
+const logout = () => {
+  toast.promise(authStore.logout(), {
+    loading: 'Calling API',
+    success: () => {
+      return 'Logout Sucessfull'
+    },
+    error: (data) => '[API] Error saving game - ${data?.resonse?.data?.message}',
+  })
+}
 </script>
 
 <style></style>
