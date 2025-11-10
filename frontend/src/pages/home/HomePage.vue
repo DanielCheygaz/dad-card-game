@@ -43,9 +43,10 @@
                             {{ index + 1 }}
                           </div>
                           <div>
-                            <div class="font-medium text-sm">{{ score.moves }}
-                              Moves</div>
-                            <div class="text-xs text-muted-foreground">{{ score.time }}
+                          <div class="font-medium text-sm">{{ score.moves }}
+                              Moves -- {{ score.username }}</div>
+
+                          <div class="text-xs text-muted-foreground">{{ score.time }}
                               /s</div>
                           </div>
                         </div>
@@ -108,10 +109,11 @@ const startGame = () => {
 onMounted(async () => {
   const response = await apiStore.getGames()
 
-  highScores.value = response.data
+  highScores.value = response.data.data
     .map(item => ({
       moves: item.player1_moves,
-      time: item.total_time
+      time: item.total_time,
+      username: item.player1?.name
     }))
     .sort((a, b) => a.total_time - b.total_time)
     .slice(0, 3);

@@ -7,8 +7,8 @@ use App\Http\Controllers\GameController;
 
 Route::post('/login', [AuthController::class, 'login']);
 
-Route::middleware('auth:sanctum')->group(function(){
-    Route::get('/users/me', function(Request $request){
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/users/me', function (Request $request) {
         return $request->user();
     });
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -23,4 +23,8 @@ Route::get('/metadata', function (Request $request) {
 
 Route::apiResources([
     'games' => GameController::class
+]);
+
+Route::apiResources([
+    'users' => \App\Http\Controllers\UserController::class
 ]);
