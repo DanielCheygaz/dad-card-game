@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Game;
-use Illuminate\Http\Request;
 use App\Http\Requests\StoreGameRequest;
+use App\Http\Resources\GameResource;
 
 class GameController extends Controller
 {
@@ -13,7 +13,7 @@ class GameController extends Controller
      */
     public function index()
     {
-        return Game::all();
+        return GameResource::collection(Game::all());
     }
 
     /**
@@ -22,7 +22,7 @@ class GameController extends Controller
     public function store(StoreGameRequest $request)
     {
         $game = Game::create($request->validated());
-        return response()->json($game, 201);
+        return new GameResource($game);
     }
 
     /**
@@ -30,15 +30,16 @@ class GameController extends Controller
      */
     public function show(Game $game)
     {
-        return $game;
+        return new GameResource($game);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Game $game)
+    public function update(StoreGameRequest $request, Game $game)
     {
-        //
+        $game->update($request->validated());
+        return new GameResource($game);
     }
 
     /**
@@ -46,7 +47,7 @@ class GameController extends Controller
      */
     public function destroy(Game $game)
     {
-        $game->update($request->validated());
-        return response()->json($game);
+        $game->delete();
+        return response()->json(null, 204);
     }
 }

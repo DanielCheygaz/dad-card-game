@@ -6,16 +6,21 @@ use Illuminate\Database\Eloquent\Model;
 
 class Game extends Model
 {
-     protected $fillable = [
-            'player1_id',
-            'player2_id',
-            'winner_id',
-            'type',
-            'status',
-            'began_at',
-            'ended_at',
-            'total_time',
-            'player1_moves',
-            'player2_moves',
-     ];
+    protected $fillable = [
+        'player1_id',
+        'player2_id',
+        'winner_id',
+        'type',
+        'status',
+        'began_at',
+        'ended_at',
+        'total_time',
+        'player1_moves',
+        'player2_moves',
+    ];
+
+    public function player1()
+    {
+        return $this->belongsTo(User::class, 'player1_id');
+    }
 }
