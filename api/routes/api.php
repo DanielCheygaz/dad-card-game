@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GameController;
+use App\Http\Controllers\UserController;
 
 Route::post('/login', [AuthController::class, 'login']);
 
@@ -26,5 +27,5 @@ Route::apiResources([
 ]);
 
 Route::apiResources([
-    'users' => \App\Http\Controllers\UserController::class
+    'users' => UserController::class
 ]);
