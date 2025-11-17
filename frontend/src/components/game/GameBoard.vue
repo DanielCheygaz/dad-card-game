@@ -1,15 +1,18 @@
 <script setup>
 import MemoryCard from './MemoryCard.vue';
 
-defineProps(['cards'])
+const props = defineProps({
+    cards: {
+        type: Array,
+        required: true
+    }
+})
 
 const emits = defineEmits(['flipCard'])
 
 const handleCardClick = (card) => {
-  console.log('Foi clicado a card: ' + card.id)
   emits('flipCard', card)
 }
-
 </script>
 
 
@@ -18,8 +21,9 @@ const handleCardClick = (card) => {
         <MemoryCard
         @clicked="handleCardClick"
         v-for="item in cards"
-        :key="item.id"
-        :card="item"/>
+        :card="item"
+        :key="item.id"/>
     </div>
 </template>
+
 

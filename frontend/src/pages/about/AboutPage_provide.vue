@@ -1,3 +1,29 @@
+<script setup>
+import { ref, onMounted, inject } from 'vue'
+
+const socket = inject('socket')
+const api = ref({})
+const received = ref('')
+const message = ref('Hello from VueJS')
+
+socket.on('echo', (msg) => {
+  received.value = msg
+})
+
+
+onMounted(async () => {
+
+  const response = await fetch('http://localhost:8000/api/metadata', {
+    method: 'GET',
+    headers: {
+      'Accept': 'application/json'
+    }
+  })
+  api.value = await response.json()
+
+})
+</script>
+
 <template>
   <div>
     <h1>Distributed Application Developent</h1>
@@ -30,29 +56,3 @@
     </main>
   </div>
 </template>
-<script setup>
-import { ref, onMounted, inject } from 'vue'
-
-const socket = inject('socket')
-const api = ref({})
-const received = ref('')
-const message = ref('Hello from VueJS')
-
-socket.on('echo', (msg) => {
-  received.value = msg
-})
-
-
-onMounted(async () => {
-
-  const response = await fetch('http://localhost:8000/api/metadata', {
-    method: 'GET',
-    headers: {
-      'Accept': 'application/json'
-    }
-  })
-  api.value = await response.json()
-
-})
-
-</script>

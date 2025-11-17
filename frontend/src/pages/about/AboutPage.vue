@@ -1,3 +1,29 @@
+<script setup>
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { ref, onMounted, inject } from 'vue'
+
+const socket = inject('socket')
+const api = ref({})
+const received = ref('')
+const message = ref('Hello from VueJS')
+
+socket.on('echo', (msg) => {
+  received.value = msg
+})
+
+
+onMounted(async () => {
+  const response = await fetch('http://localhost:8000/api/metadata', {
+    method: 'GET',
+    headers: {
+      'Accept': 'application/json'
+    }
+  })
+  api.value = await response.json()
+})
+</script>
+
 <template>
   <div class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 py-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-4xl mx-auto space-y-8">
@@ -102,31 +128,3 @@
     </div>
   </div>
 </template>
-<script setup>
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { ref, onMounted, inject } from 'vue'
-
-const socket = inject('socket')
-const api = ref({})
-const received = ref('')
-const message = ref('Hello from VueJS')
-
-socket.on('echo', (msg) => {
-  received.value = msg
-})
-
-
-onMounted(async () => {
-
-  const response = await fetch('http://localhost:8000/api/metadata', {
-    method: 'GET',
-    headers: {
-      'Accept': 'application/json'
-    }
-  })
-  api.value = await response.json()
-
-})
-
-</script>
