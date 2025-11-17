@@ -7,9 +7,9 @@ import LoginPage from '@/pages/login/LoginPage.vue'
 import ProfilePage from '@/pages/profile/ProfilePage.vue'
 import ThemesListPage from '@/pages/themes/ThemesListPage.vue'
 import ThemeEditorPage from '@/pages/themes/ThemeEditorPage.vue'
-import { useAuthStore } from '@/stores/auth'
 import MultiplayerLobbyPage from '@/pages/game/MultiplayerLobbyPage.vue'
 import MultiplayerGamePage from '@/pages/game/MultiplayerGamePage.vue'
+import { useAuthStore } from '@/stores/auth'
 import { toast } from 'vue-sonner'
 
 const router = createRouter({
@@ -79,14 +79,15 @@ const router = createRouter({
   ],
 })
 
+// Route Guards
 router.beforeEach((to, from, next) => {
-  const authStore = useAuthStore()
-  if (to.meta.requiresAuth && !authStore.isLoggedIn) {
-    toast.error('This navigation requires authentication')
-    next({ name: 'login' })
-  } else {
-    next()
-  }
+	const authStore = useAuthStore()
+	if (to.meta.requiresAuth && !authStore.isLoggedIn) {
+		toast.error('This navigation requires authentication')
+		next({ name: 'login' })
+	} else {
+		next()
+	}
 })
 
 export default router

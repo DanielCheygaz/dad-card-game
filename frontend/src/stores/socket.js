@@ -7,7 +7,6 @@ export const useSocketStore = defineStore('socket', () => {
   const socket = inject('socket')
   const authStore = useAuthStore()
   const gameStore = useGameStore()
-
   const joined = ref(false)
 
   const emitJoin = (user) => {
@@ -46,13 +45,28 @@ export const useSocketStore = defineStore('socket', () => {
       console.log(`[Socket] server emited games | game count ${games.length}`)
       gameStore.setGames(games) // Import and instantiate the game store
     })
+
+    socket.on('game-change', (game) => {
+        gameStore.setMultiplayerGame(game)
+    })
   }
 
+  const emitJoinGame = (game) => {
+    console.log(`[Socket] Joining Game ${game.id}`)
+    socket.emit('join-game', game.id, authStore.currentUser.id)
+  }
+
+
+  const emitFlipCard = (gameID, card) => {
+    socket.emit('flip-card', gameID, card)
+  }
   return {
     emitJoin,
     emitLeave,
     handleConnection,
     emitGetGames,
     handleGameEvents,
+    emitJoinGame,
+    emitFlipCard,
   }
 })

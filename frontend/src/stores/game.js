@@ -1,12 +1,14 @@
 import { defineStore } from 'pinia'
 import { ref, computed, watch, inject } from 'vue'
-import { useAPIStore } from '@/stores/api'
-import { toast } from 'vue-sonner'
+import { useAPIStore } from './api'
 import { useAuthStore } from './auth'
+import { toast } from 'vue-sonner'
+
 
 export const useGameStore = defineStore('game', () => {
   const apiStore = useAPIStore()
   const authStore = useAuthStore()
+  const socket = inject('socket')
 
   const difficulties = ref([
     { value: 'easy', label: 'Easy', description: '4x2 grid' },
@@ -24,6 +26,7 @@ export const useGameStore = defineStore('game', () => {
   const moves = ref(0)
   const beganAt = ref(undefined)
   const endedAt = ref(undefined)
+  const selectedTheme = ref(null)
 
   const isGameComplete = computed(() => {
     if (cards.value.length === 0) return false
@@ -44,9 +47,11 @@ export const useGameStore = defineStore('game', () => {
     const boardOptions = options.slice(0, numPairs)
 
     let idCounter = 0
-    boardOptions.forEach((option) => {
-      cards.value.push({ id: idCounter++, ...option })
-      cards.value.push({ id: idCounter++, ...option })
+    boardOptions.forEach((option, index) => {
+      const imageUrl = selectedTheme.value?.cards?.[index]?.face_image_url || null
+
+      cards.value.push({ id: idCounter++, ...option, imageUrl })
+      cards.value.push({ id: idCounter++, ...option, imageUrl })
     })
 
     for (let i = cards.value.length - 1; i > 0; i--) {
@@ -76,7 +81,6 @@ export const useGameStore = defineStore('game', () => {
     const [first, second] = flippedCards.value
     const firstCard = cards.value.find((c) => c.id === first)
     const secondCard = cards.value.find((c) => c.id === second)
-
     if (firstCard.face === secondCard.face) {
       matchedPairs.value.push(first, second)
       firstCard.matched = true
@@ -101,16 +105,7 @@ export const useGameStore = defineStore('game', () => {
       total_time: Math.ceil((endedAt.value - beganAt.value) / 1000),
       player1_id: authStore.currentUser ? authStore.currentUser.id : undefined,
     }
-
-    console.log(game)
-
-    toast.promise(apiStore.postGame(game), {
-      loading: 'Sending data to API...',
-      success: () => {
-        return `[API] Game saved successfully`
-      },
-      error: (data) => `[API] Error saving game - ${data?.response?.data?.message}`,
-    })
+    await apiStore.postGame(game)
   }
 
   watch(isGameComplete, (value) => {
@@ -119,7 +114,9 @@ export const useGameStore = defineStore('game', () => {
     }
   })
 
-  const socket = inject('socket')
+  // ----- ---------------------------- -----------
+  // ----- Added for multiplayer games: -----------
+  // ----- ---------------------------- -----------
 
   const games = ref([])
 
@@ -148,6 +145,15 @@ export const useGameStore = defineStore('game', () => {
     return games.value.filter((game) => game.creator != authStore.currentUser.id)
   })
 
+
+  const multiplayerGame = ref({})
+
+  const setMultiplayerGame = (game) => {
+    multiplayerGame.value = game
+    console.log(`[Game] Multiplayer Game changed | game moves ${game.moves}`)
+  }
+
+
   return {
     difficulties,
     difficulty,
@@ -158,10 +164,18 @@ export const useGameStore = defineStore('game', () => {
     flipCard,
     checkForMatch,
     saveGame,
+    selectedTheme,
+
+    // ----- ---------------------------- -----------
+    // ----- Added for multiplayer games: -----------
+    // ----- ---------------------------- -----------
+
+    games,
     createGame,
     setGames,
-    games,
     myGames,
     availableGames,
+    multiplayerGame,
+    setMultiplayerGame,
   }
 })

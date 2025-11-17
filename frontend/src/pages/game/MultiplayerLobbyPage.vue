@@ -85,14 +85,16 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue'
+import { ref, onMounted} from 'vue'
 import { useGameStore } from '@/stores/game'
 import { useAuthStore } from '@/stores/auth'
 import { useSocketStore } from '@/stores/socket'
-
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 
 const gameStore = useGameStore()
 const authStore = useAuthStore()
@@ -103,13 +105,20 @@ const selectedDifficulty = ref('medium')
 const createNewGame = () => {
   gameStore.createGame(selectedDifficulty.value)
 }
+
 const refreshGamesList = () => { }
-const joinGame = (game) => { }
-const startGame = (game) => { }
+
+const joinGame = (game) => {
+	socketStore.emitJoinGame(game)
+}
+
+const startGame = (game) => {
+	gameStore.multiplayerGame = game
+	router.push({ name: 'multiplayer' })
+}
+
 const cancelGame = (game) => { }
-
 onMounted(() => {
-    socketStore.emitGetGames()
+   socketStore.emitGetGames()
 })
-
 </script>

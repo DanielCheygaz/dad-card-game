@@ -1,4 +1,4 @@
-<script type="text/javascript" charset="UTF-8"></script><template>
+<template>
     <div class="space-y-6">
         <div class="flex justify-between items-center p-4 bg-slate-50 rounded-lg border border-slate-200">
             <div>
@@ -41,6 +41,9 @@ const gameStatus = computed(() => {
 })
 
 const flipCard = (card) => {
+  console.log('card - ', card)
+  console.log('myTurn.value - ', myTurn.value)
+  console.log('card.flipped - ', card.flipped)
     if (!myTurn.value) return
     if (card.flipped) return
     socketStore.emitFlipCard(gameStore.multiplayerGame.id, card)

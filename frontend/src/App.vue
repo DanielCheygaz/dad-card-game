@@ -1,4 +1,4 @@
-<script type="text/javascript" charset="UTF-8"></script><template>
+<template>
   <Toaster richColors />
   <nav class="max-w-full p-5 flex flex-row justify-between align-middle">
     <div class="align-middle text-xl">

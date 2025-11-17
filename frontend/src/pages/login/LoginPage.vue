@@ -74,5 +74,4 @@ const handleSubmit = async () => {
 
     router.push('/')
 }
-
 </script>
