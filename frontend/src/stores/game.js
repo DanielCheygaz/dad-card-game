@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, inject } from 'vue'
 import { useAPIStore } from '@/stores/api'
 import { toast } from 'vue-sonner'
 import { useAuthStore } from './auth'
@@ -119,6 +119,35 @@ export const useGameStore = defineStore('game', () => {
     }
   })
 
+  const socket = inject('socket')
+
+  const games = ref([])
+
+  const createGame = (difficulty = 'medium') => {
+    if (!authStore.currentUser) {
+      toast.error('You must be logged in to create a game')
+      return
+    }
+    if (!socket || !socket.connected) {
+      toast.error('Not connected to server. Please refresh the page.')
+      return
+    }
+    socket.emit('create-game', difficulty)
+  }
+
+  const setGames = (newGames) => {
+    games.value = newGames
+    console.log(`[Game] Games changed | game count ${games.value.length}`)
+  }
+
+  const myGames = computed(() => {
+    return games.value.filter((game) => game.creator == authStore.currentUser.id)
+  })
+
+  const availableGames = computed(() => {
+    return games.value.filter((game) => game.creator != authStore.currentUser.id)
+  })
+
   return {
     difficulties,
     difficulty,
@@ -129,5 +158,10 @@ export const useGameStore = defineStore('game', () => {
     flipCard,
     checkForMatch,
     saveGame,
+    createGame,
+    setGames,
+    games,
+    myGames,
+    availableGames,
   }
 })
